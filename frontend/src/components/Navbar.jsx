@@ -8,19 +8,19 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <NavLink to="/" className="navbar-logo">
-        ✦ CosmicVault
+        ✦ Cosmic<span>Vault</span>
       </NavLink>
 
       <ul className="navbar-links">
-        <li><NavLink to="/" end>🌌 Home</NavLink></li>
-        <li><NavLink to="/mars">🔴 Mars</NavLink></li>
-        <li><NavLink to="/asteroids">☄️ Asteroids</NavLink></li>
-        <li><NavLink to="/favourites">⭐ Saved</NavLink></li>
-        <li><NavLink to="/about">👤 About</NavLink></li>
+        <li><NavLink to="/" end>Home</NavLink></li>
+        <li><NavLink to="/mars">Mars</NavLink></li>
+        <li><NavLink to="/asteroids">Asteroids</NavLink></li>
+        <li><NavLink to="/favourites">Saved</NavLink></li>
+        <li><NavLink to="/about">About</NavLink></li>
       </ul>
 
-      <button className="theme-toggle" onClick={toggle} title="Toggle day/night">
-        {theme === 'night' ? '☀️ Day' : '🌙 Night'}
+      <button className="theme-toggle" onClick={toggle}>
+        {theme === 'night' ? '☀ Day' : '☽ Night'}
       </button>
     </nav>
   );

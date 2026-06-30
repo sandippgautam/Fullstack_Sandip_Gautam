@@ -1,25 +1,25 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { useApi } from '../hooks/useApi';
 import { Link } from 'react-router-dom';
+import { useApi } from '../hooks/useApi';
 
 function Loader() {
   return (
     <div className="loader-wrap">
       <div className="loader" />
-      <p className="loader-text">SCANNING UNIVERSE...</p>
+      <p className="loader-label">Loading from NASA...</p>
     </div>
   );
 }
 
 export default function Home() {
   const { data: apod, loading, error } = useApi('/api/nasa/apod?count=1');
-  const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   const item = Array.isArray(apod) ? apod[0] : apod;
 
-  const saveApod = async () => {
+  const save = async () => {
     if (!item) return;
     setSaving(true);
     try {
@@ -31,36 +31,36 @@ export default function Home() {
         description: item.explanation,
         date: item.date,
       });
-      setSaved(true);
-    } catch {
-      setSaved(true);
-    } finally {
-      setSaving(false);
-    }
+    } catch {}
+    setSaved(true);
+    setSaving(false);
   };
 
   return (
     <div className="page">
       <div className="hero">
-        <h1 className="hero-title">CosmicVault</h1>
+        <p className="hero-eyebrow">NASA Open APIs · Real Space Data</p>
+        <h1 className="hero-title">Explore the <em>Universe</em></h1>
         <p className="hero-sub">
-          Your personal gateway to the universe — real NASA data, Mars rover
-          photos, asteroid tracking and more.
+          Real images from NASA — Mars rover photos, near-Earth asteroids, and
+          the astronomy picture of the day, all in one place.
         </p>
-        <div className="hero-badges">
-          <span className="badge">🛰 NASA APIs</span>
-          <span className="badge">🔴 Mars Rover</span>
-          <span className="badge">☄️ Asteroids</span>
-          <span className="badge">📸 APOD Daily</span>
-          <span className="badge">⭐ Save Favourites</span>
+        <div className="hero-pills">
+          <span className="pill">🛰 Astronomy Picture of the Day</span>
+          <span className="pill">🔴 Mars Rover Gallery</span>
+          <span className="pill">☄️ Near-Earth Asteroids</span>
+          <span className="pill">⭐ Save Favourites</span>
         </div>
       </div>
 
-      <h2 className="page-title">🌌 Astronomy Picture of the Day</h2>
-      <p className="page-subtitle">Real image from NASA — refreshed daily</p>
+      <div className="page-header">
+        <span className="page-tag">Daily Feature</span>
+        <h2 className="page-title">Astronomy Picture of the Day</h2>
+        <p className="page-subtitle">Real image or video from NASA — refreshed every day</p>
+      </div>
 
       {loading && <Loader />}
-      {error && <div className="error-box">⚠ {error}</div>}
+      {error && <div className="error-box">Failed to load: {error}</div>}
 
       {item && (
         <div className="apod-card">
@@ -72,42 +72,38 @@ export default function Home() {
             )}
           </div>
           <div className="apod-info">
-            <div className="apod-date">📅 {item.date}</div>
+            <p className="apod-date">{item.date}</p>
             <h3 className="apod-title">{item.title}</h3>
             <p className="apod-desc">{item.explanation}</p>
-            <br />
+            {item.copyright && (
+              <p style={{ fontSize: '0.72rem', color: 'var(--text-3)' }}>
+                © {item.copyright}
+              </p>
+            )}
             <button
-              className={`btn ${saved ? 'btn-ghost' : 'btn-primary'}`}
-              onClick={saveApod}
+              className={`btn ${saved ? 'btn-outline' : 'btn-primary'}`}
+              onClick={save}
               disabled={saving || saved}
-              style={{ marginTop: '1rem' }}
+              style={{ alignSelf: 'flex-start', marginTop: '0.5rem' }}
             >
-              {saving ? '⏳ Saving...' : saved ? '✅ Saved!' : '⭐ Save to Favourites'}
+              {saving ? 'Saving…' : saved ? '✓ Saved' : '+ Save to collection'}
             </button>
           </div>
         </div>
       )}
 
-      <h2 className="page-title" style={{ marginBottom: '1.5rem' }}>
-        🚀 Explore More
-      </h2>
+      <p className="section-title">Explore More</p>
       <div className="cards-grid">
         {[
-          { to: '/mars', icon: '🔴', title: 'Mars Rover Gallery', desc: 'Browse real photos taken by Curiosity, Opportunity & Perseverance on the Martian surface.' },
-          { to: '/asteroids', icon: '☄️', title: 'Near-Earth Asteroids', desc: 'Track asteroids approaching Earth this week — see size, speed and hazard level.' },
-          { to: '/favourites', icon: '⭐', title: 'My Saved Collection', desc: 'All your saved space discoveries in one place. Your personal space museum.' },
-        ].map((card) => (
-          <Link to={card.to} className="card" key={card.to} style={{ textDecoration: 'none' }}>
-            <div className="card-body" style={{ padding: '2rem' }}>
-              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>{card.icon}</div>
-              <h3 className="card-title" style={{ fontSize: '1.1rem', marginBottom: '0.7rem' }}>
-                {card.title}
-              </h3>
-              <p className="card-desc">{card.desc}</p>
-              <span className="btn btn-ghost" style={{ marginTop: '0.5rem' }}>
-                Explore →
-              </span>
-            </div>
+          { to: '/mars', icon: '🔴', title: 'Mars Rover Gallery', desc: 'Browse real photos taken by Curiosity, Opportunity and Perseverance on the Martian surface.' },
+          { to: '/asteroids', icon: '☄️', title: 'Near-Earth Asteroids', desc: 'Track asteroids approaching Earth this week — diameter, velocity and hazard level.' },
+          { to: '/favourites', icon: '⭐', title: 'My Collection', desc: 'All the space discoveries you have saved — your personal space museum.' },
+        ].map((c) => (
+          <Link to={c.to} className="explore-card" key={c.to}>
+            <div className="explore-icon">{c.icon}</div>
+            <p className="explore-title">{c.title}</p>
+            <p className="explore-desc">{c.desc}</p>
+            <span className="explore-link">Explore →</span>
           </Link>
         ))}
       </div>
