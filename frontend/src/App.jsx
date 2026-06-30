@@ -7,6 +7,8 @@ import Home from './pages/Home';
 import Mars from './pages/Mars';
 import Asteroids from './pages/Asteroids';
 import Favourites from './pages/Favourites';
+import ISS from './pages/ISS';
+import News from './pages/News';
 import About from './pages/About';
 
 export default function App() {
@@ -21,6 +23,8 @@ export default function App() {
             <Route path="/mars" element={<Mars />} />
             <Route path="/asteroids" element={<Asteroids />} />
             <Route path="/favourites" element={<Favourites />} />
+            <Route path="/iss" element={<ISS />} />
+            <Route path="/news" element={<News />} />
             <Route path="/about" element={<About />} />
           </Routes>
         </main>

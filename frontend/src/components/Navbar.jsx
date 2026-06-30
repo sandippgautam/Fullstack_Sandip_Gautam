@@ -1,9 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 
 export default function Navbar() {
   const { theme, toggle } = useTheme();
+  const [open, setOpen] = useState(false);
+
+  const links = [
+    { to: '/', label: 'Home', end: true },
+    { to: '/mars', label: 'Mars' },
+    { to: '/asteroids', label: 'Asteroids' },
+    { to: '/iss', label: 'ISS Live' },
+    { to: '/news', label: 'News' },
+    { to: '/favourites', label: 'Saved' },
+    { to: '/about', label: 'About' },
+  ];
 
   return (
     <nav className="navbar">
@@ -12,11 +23,11 @@ export default function Navbar() {
       </NavLink>
 
       <ul className="navbar-links">
-        <li><NavLink to="/" end>Home</NavLink></li>
-        <li><NavLink to="/mars">Mars</NavLink></li>
-        <li><NavLink to="/asteroids">Asteroids</NavLink></li>
-        <li><NavLink to="/favourites">Saved</NavLink></li>
-        <li><NavLink to="/about">About</NavLink></li>
+        {links.map((l) => (
+          <li key={l.to}>
+            <NavLink to={l.to} end={l.end}>{l.label}</NavLink>
+          </li>
+        ))}
       </ul>
 
       <button className="theme-toggle" onClick={toggle}>
