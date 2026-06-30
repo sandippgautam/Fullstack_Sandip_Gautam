@@ -224,3 +224,24 @@ On the final day I reviewed the full repository to make sure all course requirem
 Looking back at the two weeks: I went from barely understanding how a Node HTTP server works to having a complete full-stack app with a database, REST API, React frontend with routing and state management, a custom theme system and live NASA data. The MERN stack makes a lot more sense now as a whole — each piece has a clear role and they connect in a logical way.
 
 The most valuable skill I developed is debugging full-stack issues — when something breaks, you have to think about which layer the problem is in: the database, the Express route, the network request, or the React component. Working through those problems systematically is what being a developer actually feels like.
+
+---
+
+## Date: 30.6.2026 (afternoon)
+
+**Activity:** Added ISS Live Tracker, Space News Feed, Space Weather dashboard, Rocket Launch calendar, and Planet Explorer pages
+
+**Learning outcome:**
+After reviewing the project I decided to push it further and add genuinely useful features beyond the original scope. I wanted the app to feel like a real product someone might actually use, not just a course exercise.
+
+**ISS Live Tracker:** I built a canvas-based world map from scratch in React — no external map library. The ISS position updates every 5 seconds via a backend route that calls the wheretheiss.at API (with a realistic orbital simulation fallback). I learned about the `setInterval` cleanup pattern in `useEffect` to avoid memory leaks, and how to project lat/lon coordinates onto a 2D canvas using equirectangular projection. Drawing the orbit trail by storing recent positions in a `useRef` array taught me when to use `useRef` vs `useState` — refs don't trigger re-renders, which is exactly what you want for animation data.
+
+**Space News:** I integrated the Spaceflight News API through the Express proxy. The page has a featured hero article plus a card grid, and a live search filter. I learned that filtering on the frontend (filtering an already-fetched array) is much faster than making a new API call for every keystroke — you only need server-side search when the dataset is too large to load at once.
+
+**Space Weather:** I connected to the NOAA Space Weather Prediction Center API to show the planetary Kp index, solar wind speed, particle density and aurora visibility forecast. The hardest part was building the 24-hour Kp bar chart — a pure canvas/div visualisation without any chart library. I learned about NOAA's JSON feed format and how to parse geomagnetic storm data. The aurora guide table was a good exercise in mapping data ranges to visual indicators.
+
+**Rocket Launches:** The Launch Library 2 API returns structured launch data with countdowns. The most exciting component was the live countdown timer — I used `setInterval` inside `useEffect` to recalculate the remaining time every second. This taught me about closure behaviour in intervals: you have to be careful that the interval function captures the right value of `net` (the launch time), otherwise it becomes stale.
+
+**Planet Explorer:** This page uses no external API — all planet data is hardcoded with real values from NASA fact sheets. The distance scale bar uses logarithmic scaling (`Math.log`) because the solar system spans such vast distances that a linear scale would make the inner planets invisible. I learned that data visualisation often requires transforming data before displaying it, and choosing the right scale is as important as the visual design.
+
+Overall, these features pushed my React skills significantly — custom hooks, canvas drawing, real-time intervals, and thinking about when to fetch vs when to compute on the client.
