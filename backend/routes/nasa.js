@@ -13,19 +13,19 @@ const MOCK = {
       title: 'Pillars of Creation — Eagle Nebula (M16)',
       explanation:
         'The Pillars of Creation are towering columns of gas and dust in the Eagle Nebula, about 6,500 light-years away. Captured by the Hubble Space Telescope, these structures are stellar nurseries where new stars are actively forming inside dense pockets of gas and dust. The tallest pillar stretches roughly 4 light-years. This iconic image was first taken in 1995 and re-photographed in stunning detail in 2014 using Hubble\'s Wide Field Camera 3.',
-      url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg/800px-Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg',
+      url: 'https://upload.wikimedia.org/wikipedia/commons/6/68/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg',
       media_type: 'image',
       copyright: 'NASA/ESA/Hubble Heritage Team',
     },
   ],
   mars: {
     photos: [
-      { id: 102693, sol: 1000, earth_date: '2015-05-30', img_src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg/800px-Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg', camera: { name: 'MAHLI', full_name: 'Mars Hand Lens Imager' }, rover: { name: 'Curiosity', status: 'active' } },
-      { id: 102694, sol: 1000, earth_date: '2015-05-30', img_src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/NASA_Mars_Rover.jpg/800px-NASA_Mars_Rover.jpg', camera: { name: 'NAVCAM', full_name: 'Navigation Camera' }, rover: { name: 'Curiosity', status: 'active' } },
-      { id: 102695, sol: 1000, earth_date: '2015-05-30', img_src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Gale_Crater_Curiosity_Environs.jpg/800px-Gale_Crater_Curiosity_Environs.jpg', camera: { name: 'MAST', full_name: 'Mast Camera' }, rover: { name: 'Curiosity', status: 'active' } },
-      { id: 102696, sol: 1000, earth_date: '2015-05-30', img_src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Martian_Sunset.jpg/800px-Martian_Sunset.jpg', camera: { name: 'PANCAM', full_name: 'Panoramic Camera' }, rover: { name: 'Opportunity', status: 'complete' } },
-      { id: 102697, sol: 1000, earth_date: '2015-05-30', img_src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Vue_g%C3%A9n%C3%A9rale_de_Mars_par_Viking.jpg/800px-Vue_g%C3%A9n%C3%A9rale_de_Mars_par_Viking.jpg', camera: { name: 'FHAZ', full_name: 'Front Hazard Avoidance Camera' }, rover: { name: 'Curiosity', status: 'active' } },
-      { id: 102698, sol: 1000, earth_date: '2015-05-30', img_src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/White_Rock_Landsat.jpg/800px-White_Rock_Landsat.jpg', camera: { name: 'NAVCAM', full_name: 'Navigation Camera' }, rover: { name: 'Perseverance', status: 'active' } },
+      { id: 102693, sol: 1000, earth_date: '2015-05-30', img_src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/600px-OSIRIS_Mars_true_color.jpg', camera: { name: 'MAHLI', full_name: 'Mars Hand Lens Imager' }, rover: { name: 'Curiosity', status: 'active' } },
+      { id: 102694, sol: 1000, earth_date: '2015-05-30', img_src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/600px-OSIRIS_Mars_true_color.jpg', camera: { name: 'NAVCAM', full_name: 'Navigation Camera' }, rover: { name: 'Curiosity', status: 'active' } },
+      { id: 102695, sol: 1000, earth_date: '2015-05-30', img_src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/600px-OSIRIS_Mars_true_color.jpg', camera: { name: 'MAST', full_name: 'Mast Camera' }, rover: { name: 'Curiosity', status: 'active' } },
+      { id: 102696, sol: 1000, earth_date: '2015-05-30', img_src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/600px-OSIRIS_Mars_true_color.jpg', camera: { name: 'PANCAM', full_name: 'Panoramic Camera' }, rover: { name: 'Opportunity', status: 'complete' } },
+      { id: 102697, sol: 1000, earth_date: '2015-05-30', img_src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/600px-OSIRIS_Mars_true_color.jpg', camera: { name: 'FHAZ', full_name: 'Front Hazard Avoidance Camera' }, rover: { name: 'Curiosity', status: 'active' } },
+      { id: 102698, sol: 1000, earth_date: '2015-05-30', img_src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/600px-OSIRIS_Mars_true_color.jpg', camera: { name: 'NAVCAM', full_name: 'Navigation Camera' }, rover: { name: 'Perseverance', status: 'active' } },
     ],
   },
   asteroids: {

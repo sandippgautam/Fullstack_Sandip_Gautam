@@ -73,7 +73,7 @@ export default function Mars() {
         {photos.slice(0, 24).map((photo) => (
           <div className="card" key={photo.id}>
             <img className="card-img" src={photo.img_src} alt={photo.camera.full_name} loading="lazy"
-              onError={(e) => { e.target.src = 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg/400px-Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg'; }} />
+              onError={(e) => { e.target.onerror = null; e.target.src = 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/600px-OSIRIS_Mars_true_color.jpg'; }} />
             <div className="card-body">
               <span className="card-tag">{photo.rover.name} · Sol {photo.sol}</span>
               <p className="card-title">{photo.camera.full_name}</p>

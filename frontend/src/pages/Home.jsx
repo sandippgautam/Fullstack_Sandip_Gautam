@@ -80,7 +80,7 @@ export default function Home() {
               <iframe src={item.url} title={item.title} allowFullScreen />
             ) : (
               <img src={item.url} alt={item.title}
-                onError={(e) => { e.target.src = 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg/400px-Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg'; }} />
+                onError={(e) => { e.target.onerror = null; e.target.src = 'https://upload.wikimedia.org/wikipedia/commons/6/68/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg'; }} />
             )}
           </div>
           <div className="apod-info">
