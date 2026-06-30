@@ -18,6 +18,8 @@ app.use('/api/nasa', require('./routes/nasa'));
 app.use('/api/favourites', require('./routes/favourites'));
 app.use('/api/iss', require('./routes/iss'));
 app.use('/api/news', require('./routes/news'));
+app.use('/api/weather', require('./routes/weather'));
+app.use('/api/launches', require('./routes/launches'));
 
 app.get('/', (req, res) => {
   res.json({ message: 'CosmicVault API running', author: 'Sandip Gautam' });

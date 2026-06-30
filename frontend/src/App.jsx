@@ -9,6 +9,9 @@ import Asteroids from './pages/Asteroids';
 import Favourites from './pages/Favourites';
 import ISS from './pages/ISS';
 import News from './pages/News';
+import SpaceWeather from './pages/SpaceWeather';
+import Launches from './pages/Launches';
+import Planets from './pages/Planets';
 import About from './pages/About';
 
 export default function App() {
@@ -25,6 +28,9 @@ export default function App() {
             <Route path="/favourites" element={<Favourites />} />
             <Route path="/iss" element={<ISS />} />
             <Route path="/news" element={<News />} />
+            <Route path="/weather" element={<SpaceWeather />} />
+            <Route path="/launches" element={<Launches />} />
+            <Route path="/planets" element={<Planets />} />
             <Route path="/about" element={<About />} />
           </Routes>
         </main>
