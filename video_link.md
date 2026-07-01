@@ -8,9 +8,7 @@
 
 ## 📹 Video Link
 
-> **🔗 Add your video link here after recording:**
->
-> `https://youtu.be/YOUR_VIDEO_ID_HERE`
+https://youtu.be/6urGeYpRO5o
 
 ---
 
@@ -28,9 +26,3 @@ The demo video shows the following features running live:
 
 ---
 
-## 🛠 How to Record
-
-Recommended tools:
-- **Windows:** Xbox Game Bar (Win + G) or OBS Studio
-- **macOS:** QuickTime Player → New Screen Recording
-- **Upload to:** YouTube (unlisted is fine), Google Drive, or any accessible link
